@@ -1,0 +1,126 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.little-page {
+    min-height: 100vh;
+    padding: 45px 20px;
+    font-family: Georgia, serif;
+    color: #30476b;
+    background:
+        radial-gradient(ellipse at top, #dceafa, transparent 65%),
+        linear-gradient(135deg, #abc8e8, #d7e5f6);
+}
+
+.content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.chapter {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #718bb2;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    line-height: 1.15;
+    font-weight: normal;
+}
+
+.subtitle {
+    margin-top: 20px;
+    margin-bottom: 50px;
+    color: #8d78b7;
+    font-style: italic;
+    font-size: 19px;
+}
+
+.memory-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.memory-card {
+    position: relative;
+    padding: 35px 22px;
+    min-height: 260px;
+    background: rgba(255, 255, 255, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 12px 30px rgba(67, 94, 135, 0.10);
+    transition: transform 0.3s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-8px);
+}
+
+.number {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    font-size: 12px;
+    color: #8299bd;
+}
+
+.flower {
+    font-size: 35px;
+    color: #9b83c5;
+    margin: 15px 0;
+}
+
+.memory-card h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+.memory-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #61799e;
+}
+
+.back-button,
+.next-button {
+    display: inline-block;
+    margin: 40px 7px 0;
+    padding: 13px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-button {
+    color: #526d96;
+    border: 1px solid #829bc0;
+}
+
+.next-button {
+    color: white;
+    background: #718bb5;
+}
+
+.back-button:hover,
+.next-button:hover {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 650px) {
+    .memory-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-card {
+        min-height: 220px;
+    }
+}

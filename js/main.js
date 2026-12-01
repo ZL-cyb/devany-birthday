@@ -23,3 +23,21 @@ for (let i = 0; i < totalStars; i++) {
 
     starsContainer.appendChild(star);
 }
+
+// Smooth page transition
+
+const openButton = document.querySelector(".open-button");
+
+if (openButton) {
+    openButton.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const destination = this.href;
+
+        document.body.classList.add("page-leaving");
+
+        setTimeout(() => {
+            window.location.href = destination;
+        }, 700);
+    });
+}
