@@ -1,0 +1,236 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.universe-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 55px 20px;
+    position: relative;
+    font-family: Georgia, serif;
+    color: #e5eafa;
+    background:
+        radial-gradient(ellipse at 50% 40%, #263d70 0%, #111d3d 50%, #080f25 100%);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.75;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 80% 15%, white 50%, transparent 100%),
+        radial-gradient(1px 1px at 30% 70%, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 65% 85%, white 50%, transparent 100%),
+        radial-gradient(1px 1px at 90% 55%, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 45% 35%, white 50%, transparent 100%);
+    background-size: 320px 320px;
+    animation: starTwinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+    from { opacity: 0.35; }
+    to { opacity: 0.9; }
+}
+
+.nebula {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    opacity: 0.18;
+}
+
+.nebula-one {
+    top: 10%;
+    left: -120px;
+    background: #7799ed;
+}
+
+.nebula-two {
+    top: 45%;
+    right: -130px;
+    background: #a47acb;
+}
+
+.universe-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+.chapter {
+    color: #a6b9e5;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    font-weight: normal;
+    color: #f0f3ff;
+    text-shadow: 0 0 25px rgba(174, 195, 255, 0.3);
+}
+
+.intro {
+    max-width: 550px;
+    margin: 24px auto 55px;
+    line-height: 1.8;
+    color: #b9c9e8;
+    font-style: italic;
+}
+
+.universe-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: center;
+    margin: 0 auto 65px;
+}
+
+.universe-photo {
+    padding: 8px 8px 12px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    transition: transform 0.4s ease;
+}
+
+.universe-photo:hover {
+    transform: translateY(-9px) rotate(0deg);
+}
+
+.universe-photo img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-one {
+    transform: rotate(-5deg);
+}
+
+.photo-two {
+    transform: rotate(3deg) translateY(18px);
+}
+
+.photo-three {
+    transform: rotate(-3deg) translateY(-10px);
+}
+
+.photo-four {
+    transform: rotate(5deg);
+}
+
+.final-message {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 55px 35px;
+    border: 1px solid rgba(190, 207, 255, 0.25);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: 0 0 60px rgba(100, 130, 220, 0.10);
+    backdrop-filter: blur(8px);
+}
+
+.small-star {
+    display: block;
+    color: #c4a9ee;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.final-message h2 {
+    font-size: clamp(29px, 5vw, 43px);
+    line-height: 1.35;
+    font-weight: normal;
+    color: #e5eafa;
+    margin-bottom: 25px;
+}
+
+.final-message p {
+    color: #b9c9e8;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 17px;
+}
+
+.final-message .final-quote {
+    color: #c6a9ed;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+.heart {
+    color: #c6a9ed;
+    font-size: 25px;
+    margin: 25px 0 15px;
+}
+
+.final-message .birthday-wish {
+    color: #e6d7ff;
+    font-size: 18px;
+    font-style: italic;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 13px 24px;
+    border: 1px solid rgba(190, 207, 255, 0.45);
+    border-radius: 30px;
+    color: #d6e1ff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+.ending {
+    margin-top: 55px;
+    color: #788dbb;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 650px) {
+    body.universe-page {
+        padding: 40px 16px;
+    }
+
+    .universe-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+        max-width: 430px;
+    }
+
+    .photo-two {
+        transform: rotate(3deg);
+    }
+
+    .photo-three {
+        transform: rotate(-3deg);
+    }
+
+    .final-message {
+        padding: 40px 22px;
+    }
+
+    .chapter {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+}
