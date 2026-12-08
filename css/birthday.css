@@ -210,3 +210,182 @@
     padding: 14px 8px;
     margin: 0;
 }
+
+
+/* =================================
+   BIRTHDAY PAGE — DREAMY SCRAPBOOK
+================================= */
+
+/* Background lebih hidup */
+.birthday-page {
+    background:
+        radial-gradient(circle at 15% 18%,
+            rgba(255,255,255,0.65), transparent 22%),
+        radial-gradient(circle at 85% 65%,
+            rgba(180,160,225,0.22), transparent 25%),
+        radial-gradient(ellipse at 50% 20%,
+            #e2efff 0%,
+            #b9d3ef 48%,
+            #91b1d8 100%);
+}
+
+/* Ornamen bintang tambahan */
+.birthday-content::before {
+    content: "✧  ·  ✦  ·  ✧";
+    display: block;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 12px;
+    margin-bottom: 18px;
+    opacity: 0.8;
+}
+
+/* Judul */
+.birthday-title {
+    text-shadow: 0 4px 18px rgba(73, 100, 145, 0.12);
+}
+
+.birthday-name {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.birthday-name::after {
+    content: " ";
+    position: absolute;
+    width: 65%;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #a18bc5,
+        transparent
+    );
+    bottom: 0;
+    left: 17.5%;
+}
+
+/* Polaroid makeover */
+.photo-frame {
+    width: min(78%, 350px);
+    padding: 11px 11px 18px;
+    background: #fffdfb;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 7px;
+
+    box-shadow:
+        0 20px 45px rgba(51, 77, 120, 0.20),
+        0 0 0 7px rgba(255,255,255,0.12),
+        0 0 35px rgba(255,255,255,0.4);
+
+    transform: rotate(-2deg);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.photo-frame:hover {
+    transform: rotate(0deg) translateY(-7px);
+    box-shadow:
+        0 25px 50px rgba(51, 77, 120, 0.24),
+        0 0 40px rgba(255,255,255,0.5);
+}
+
+.birthday-photo {
+    border-radius: 3px;
+}
+
+.photo-caption {
+    padding: 16px 8px 5px;
+    color: #7786a8;
+    letter-spacing: 0.5px;
+    font-size: 16px;
+}
+
+/* Ucapan ulang tahun */
+.birthday-message {
+    position: relative;
+    max-width: 610px;
+    margin: 35px auto 0;
+    padding: 27px 32px;
+
+    background: rgba(255,255,255,0.24);
+    border: 1px solid rgba(255,255,255,0.48);
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(65, 93, 140, 0.07);
+    backdrop-filter: blur(7px);
+
+    color: #526b91;
+    line-height: 2;
+}
+
+.birthday-message::before {
+    content: "✧";
+    display: block;
+    color: #a38bc8;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.birthday-message p + p {
+    margin-top: 13px;
+}
+
+/* Tombol */
+.birthday-button {
+    padding: 14px 27px;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 8px 22px rgba(69, 94, 140, 0.18);
+}
+
+.birthday-button.secondary {
+    background: rgba(255,255,255,0.22);
+    border-color: rgba(255,255,255,0.65);
+}
+
+.birthday-button:hover {
+    box-shadow: 0 12px 26px rgba(69, 94, 140, 0.23);
+}
+
+/* Animasi masuk */
+.birthday-content {
+    animation: dreamyAppear 1s ease both;
+}
+
+@keyframes dreamyAppear {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .photo-frame {
+        width: min(82%, 290px);
+    }
+
+    .birthday-message {
+        padding: 23px 19px;
+        font-size: 14px;
+    }
+
+    .birthday-content::before {
+        letter-spacing: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .birthday-content {
+        animation: none;
+    }
+
+    .photo-frame {
+        transition: none;
+    }
+}

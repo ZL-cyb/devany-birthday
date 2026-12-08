@@ -57,9 +57,20 @@ h1 {
     transition: transform 0.3s ease;
 }
 
+/* HOVER EFFECT FOR ALL PHOTOS */
+.photo{
+    position: relative;
+    cursor: pointer;
+    transition: 
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
 .photo:hover {
-    transform: translateY(-6px) rotate(0deg);
-    z-index: 2;
+    transform: translateY(-10px) rotate(0deg) scale(1.025);
+    box-shadow: 0 18px 35px rgba(48, 71, 107, 0.25);
+    z-index: 10;
+
 }
 
 .photo img {
@@ -157,3 +168,221 @@ h1 {
         font-size: 10px;
     }
 }
+
+
+/* =================================
+   MEMORIES — DREAMY SCRAPBOOK
+================================= */
+
+body.memories-page {
+    position: relative;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle at 10% 15%,
+            rgba(255,255,255,0.75), transparent 25%),
+        radial-gradient(circle at 90% 55%,
+            rgba(182,157,218,0.23), transparent 28%),
+        linear-gradient(145deg,
+            #dceafb 0%,
+            #b9d1ed 48%,
+            #a4bfdf 100%);
+}
+
+/* Heading */
+.memories-container {
+    position: relative;
+}
+
+.chapter {
+    letter-spacing: 5px;
+    color: #8292b8;
+}
+
+h1 {
+    color: #354e76;
+    text-shadow: 0 5px 20px rgba(75, 96, 143, 0.12);
+}
+
+.intro {
+    color: #657da2;
+}
+
+/* Decorative stars */
+.memory-decoration {
+    position: absolute;
+    color: white;
+    opacity: 0.7;
+    font-size: 35px;
+    pointer-events: none;
+}
+
+.decoration-left {
+    top: 150px;
+    left: 1%;
+    transform: rotate(-15deg);
+}
+
+.decoration-right {
+    top: 280px;
+    right: 1%;
+    color: #b29bd5;
+}
+
+/* Gallery heading */
+.gallery-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 0 auto 35px;
+    color: #927eb5;
+}
+
+.gallery-heading p {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.gallery-heading span {
+    font-size: 18px;
+}
+
+/* Scrapbook gallery */
+.photo-gallery {
+    gap: 28px;
+    grid-auto-rows: 225px;
+    padding: 15px 8px 25px;
+}
+
+/* Individual photos */
+.photo {
+    position: relative;
+    padding: 10px 10px 34px;
+    background: #fffdfb;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 3px;
+
+    box-shadow:
+        0 12px 28px rgba(54, 76, 116, 0.15),
+        0 2px 5px rgba(54, 76, 116, 0.06);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.photo img {
+    height: calc(100% - 10px);
+    border-radius: 2px;
+}
+
+.photo figcaption {
+    padding-top: 12px;
+    color: #7885a7;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+}
+
+.photo:hover {
+    transform: translateY(-9px) rotate(0deg) scale(1.02);
+    box-shadow: 0 20px 35px rgba(54, 76, 116, 0.2);
+}
+
+/* Different scrapbook angles */
+.photo-large:nth-child(1) {
+    transform: rotate(-2deg);
+}
+
+.photo-small:nth-child(2) {
+    transform: rotate(2.5deg);
+}
+
+.photo-small:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+.photo-tall {
+    transform: rotate(2deg);
+}
+
+.photo-small:nth-child(5) {
+    transform: rotate(-2.5deg);
+}
+
+.photo-small:nth-child(6) {
+    transform: rotate(2deg);
+}
+
+.photo-large:nth-child(7) {
+    transform: rotate(1.5deg);
+}
+
+.photo-small:nth-child(8) {
+    transform: rotate(-2deg);
+}
+
+.photo-small:nth-child(9) {
+    transform: rotate(2.5deg);
+}
+
+.photo-last {
+    transform: rotate(-1.5deg);
+}
+
+/* HOVER FIX — ALL PHOTOS */
+.photo-gallery .photo:hover {
+    transform: translateY(-9px) rotate(0deg) scale(1.02);
+    box-shadow: 0 20px 35px rgba(54, 76, 116, 0.2);
+    z-index: 10;
+}
+
+/* Navigation buttons */
+.back-button,
+.next-button {
+    padding: 14px 27px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 18px rgba(65, 88, 135, 0.1);
+}
+
+.back-button {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.75);
+}
+
+.next-button {
+    background: #718bb5;
+}
+
+.back-button:hover,
+.next-button:hover {
+    box-shadow: 0 10px 22px rgba(65, 88, 135, 0.18);
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+    .photo-gallery {
+        gap: 18px;
+        padding: 10px 5px 20px;
+    }
+
+    .memory-decoration {
+        font-size: 23px;
+    }
+
+    .gallery-heading p {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (max-width: 390px) {
+    .photo-gallery {
+        gap: 13px;
+    }
+
+    .photo {
+        padding: 7px 7px 28px;
+    }
+}
+

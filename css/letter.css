@@ -172,3 +172,248 @@ h1 {
         max-width: 150px;
     }
 }
+
+
+/* =================================
+   LETTER — DREAMY LOVE LETTER
+================================= */
+
+body.letter-page {
+    position: relative;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle at 10% 15%,
+            rgba(255,255,255,0.75), transparent 25%),
+        radial-gradient(circle at 90% 60%,
+            rgba(182,157,218,0.2), transparent 30%),
+        linear-gradient(145deg,
+            #dceafb 0%,
+            #b9d1ed 48%,
+            #a4bfdf 100%);
+}
+
+/* Heading */
+.letter-container {
+    position: relative;
+}
+
+.chapter {
+    color: #8995bb;
+    letter-spacing: 5px;
+}
+
+h1 {
+    color: #354e76;
+    text-shadow: 0 5px 20px rgba(75,96,143,0.12);
+}
+
+.subtitle {
+    color: #927eb5;
+    line-height: 1.8;
+}
+
+/* Floating decorations */
+.letter-decoration {
+    position: absolute;
+    color: white;
+    opacity: 0.65;
+    font-size: 38px;
+    pointer-events: none;
+}
+
+.decoration-left {
+    top: 190px;
+    left: 2%;
+    transform: rotate(-15deg);
+}
+
+.decoration-right {
+    top: 350px;
+    right: 2%;
+    color: #b29bd5;
+}
+
+/* Letter paper */
+.letter-paper {
+    position: relative;
+    padding: 55px 48px;
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.94),
+            rgba(248,249,255,0.96)
+        );
+
+    border: 1px solid rgba(255,255,255,0.95);
+
+    box-shadow:
+        0 20px 50px rgba(48,71,107,0.16),
+        0 3px 8px rgba(48,71,107,0.05);
+}
+
+/* Small paper heading */
+.paper-top-decoration {
+    text-align: center;
+    color: #a18cbe;
+    font-size: 9px;
+    letter-spacing: 3px;
+    padding-bottom: 25px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(145,126,181,0.25);
+}
+
+/* Letter text */
+.letter-paper p {
+    color: #596f94;
+    line-height: 2;
+    font-size: 15px;
+    margin-bottom: 23px;
+}
+
+.letter-paper .letter-date {
+    color: #927eb5;
+    font-size: 16px;
+}
+
+.letter-paper .letter-ending {
+    color: #536d98;
+    font-style: italic;
+}
+
+/* Signature */
+.signature {
+    padding-top: 15px;
+    border-top: 1px solid rgba(145,126,181,0.2);
+    line-height: 2;
+}
+
+/* Polaroid photos */
+.letter-photo {
+    position: relative;
+    padding: 10px 10px 18px;
+    background: #fffdfb;
+    border: 1px solid rgba(255,255,255,0.9);
+
+    box-shadow:
+        0 12px 28px rgba(54,76,116,0.16),
+        0 2px 5px rgba(54,76,116,0.06);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.letter-photo::before {
+    content: "";
+    position: absolute;
+    width: 65px;
+    height: 19px;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+
+    background: rgba(177,194,226,0.55);
+    z-index: 2;
+}
+
+.photo-left {
+    transform: rotate(-5deg);
+}
+
+.photo-right {
+    transform: rotate(5deg);
+}
+
+.letter-photo:hover {
+    transform: translateY(-8px) rotate(0deg) scale(1.035);
+    box-shadow: 0 20px 35px rgba(54,76,116,0.2);
+    z-index: 3;
+}
+
+.letter-photo figcaption {
+    color: #8490ad;
+    letter-spacing: 0.2px;
+}
+
+/* Closing section */
+.letter-footer {
+    max-width: 650px;
+    margin: 75px auto 20px;
+    padding: 35px 25px;
+
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 12px;
+}
+
+.footer-stars {
+    color: #a18cbe;
+    font-size: 20px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.letter-footer h2 {
+    color: #40577e;
+    font-weight: normal;
+    font-size: clamp(24px, 4vw, 34px);
+    margin-bottom: 15px;
+}
+
+.letter-footer p {
+    max-width: 450px;
+    margin: auto;
+    color: #7184a5;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.footer-heart {
+    display: inline-block;
+    margin-top: 20px;
+    color: #a18cbe;
+    font-size: 27px;
+}
+
+/* Navigation */
+.back-button,
+.next-button {
+    padding: 14px 27px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 18px rgba(65,88,135,0.1);
+}
+
+.back-button {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.75);
+}
+
+.next-button {
+    background: #718bb5;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+    .letter-decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter-paper {
+        padding: 32px 23px;
+    }
+
+    .paper-top-decoration {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .letter-footer {
+        margin-top: 55px;
+        padding: 30px 18px;
+    }
+}
