@@ -304,15 +304,3 @@ filter:
 }
 }
 
-/* PAGE EXIT TRANSITION */
-
-body {
-    opacity: 1;
-    transition: opacity 0.7s ease,
-                transform 0.7s ease;
-}
-
-body.page-leaving {
-    opacity: 0;
-    transform: scale(1.025);
-}

@@ -444,3 +444,61 @@ h1 {
         transition: none;
     }
 }
+
+
+/* ==========================================
+   SHOOTING STARS
+========================================== */
+
+.shooting-stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.shooting-star {
+    position: absolute;
+    width: 110px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(190, 210, 255, 0.8),
+        #ffffff
+    );
+    border-radius: 50%;
+    box-shadow: 0 0 8px #a9c8ff,
+                0 0 16px #a9c8ff;
+    opacity: 0;
+    transform: rotate(-35deg);
+    animation: shootingStar linear infinite;
+}
+
+@keyframes shootingStar {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    65% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-450px, 300px) rotate(-35deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shooting-star {
+        animation: none;
+        display: none;
+    }
+}

@@ -1,0 +1,76 @@
+
+/* ==========================================
+   GLOBAL PAGE TRANSITION
+========================================== */
+
+body {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Halaman masuk */
+body.page-ready {
+    opacity: 1;
+}
+
+/* Halaman keluar */
+body.page-leaving {
+    opacity: 0;
+}
+
+/* Menghormati pengaturan reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    body {
+        opacity: 1;
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   FLOATING HEARTS & SPARKLES
+========================================== */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -35px;
+    color: #b58dbd;
+    opacity: 0;
+    animation: floatHeart linear infinite;
+    text-shadow: 0 0 10px rgba(181, 141, 189, 0.3);
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.45;
+    }
+
+    75% {
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-heart {
+        animation: none;
+        display: none;
+    }
+}
