@@ -164,3 +164,52 @@ document.addEventListener("click", function(event) {
         window.location.href = destination.href;
     }, 420);
 });
+
+// DREAMY GLOBAL MUSIC
+const music = document.getElementById("background-music");
+const musicButton = document.getElementById("music-toggle");
+const musicPlayer = document.getElementById("music-player");
+
+if (music) {
+    const savedTime = sessionStorage.getItem("musicTime");
+    const wasPlaying = sessionStorage.getItem("musicPlaying") === "true";
+
+    // Restore previous position
+    if (savedTime !== null) {
+        music.addEventListener("loadedmetadata", () => {
+            music.currentTime = Number(savedTime);
+        }, { once: true });
+    }
+
+    // Save position when navigating away
+    window.addEventListener("pagehide", () => {
+        sessionStorage.setItem("musicTime", music.currentTime);
+    });
+
+    // Continue music on the next page
+    if (wasPlaying) {
+        music.play().catch(() => {
+            sessionStorage.setItem("musicNeedsResume", "true");
+        });
+    }
+
+    // First play button (cover only)
+    if (musicButton) {
+        musicButton.addEventListener("click", async () => {
+            try {
+                await music.play();
+
+                sessionStorage.setItem("musicPlaying", "true");
+                sessionStorage.setItem("musicNeedsResume", "false");
+
+                // Hide entire music player
+                if (musicPlayer) {
+                    musicPlayer.classList.add("music-hidden");
+                }
+
+            } catch (error) {
+            console.error("Music playback failed:", error);
+            }
+        });
+    }
+}
