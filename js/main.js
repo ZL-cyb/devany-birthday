@@ -213,3 +213,13 @@ if (music) {
         });
     }
 }
+
+// DREAMY SECRET MESSAGE
+const secretTrigger = document.getElementById("secret-trigger");
+const secretMessage = document.getElementById("secret-message");
+
+if (secretTrigger && secretMessage) {
+    secretTrigger.addEventListener("click", () => {
+        secretMessage.classList.toggle("show");
+    });
+}

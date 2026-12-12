@@ -502,3 +502,29 @@ h1 {
         display: none;
     }
 }
+
+#secret-trigger {
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+#secret-trigger:hover {
+    text-shadow: 0 0 15px rgba(190, 210, 255, 0.9);
+    transform: scale(1.03);
+}
+
+.secret-message {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+    color: #d8c9ff;
+    font-style: italic;
+    transition: all 0.8s ease;
+}
+
+.secret-message.show {
+    max-height: 150px;
+    opacity: 1;
+    margin-top: 25px;
+}
