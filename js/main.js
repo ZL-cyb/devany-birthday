@@ -165,6 +165,7 @@ document.addEventListener("click", function(event) {
     }, 420);
 });
 
+
 // DREAMY GLOBAL MUSIC
 const music = document.getElementById("background-music");
 const musicButton = document.getElementById("music-toggle");
@@ -174,24 +175,36 @@ if (music) {
     const savedTime = sessionStorage.getItem("musicTime");
     const wasPlaying = sessionStorage.getItem("musicPlaying") === "true";
 
-    // Restore previous position
-    if (savedTime !== null) {
-        music.addEventListener("loadedmetadata", () => {
-            music.currentTime = Number(savedTime);
-        }, { once: true });
-    }
+    // Restore music position before playing
+    const restoreMusic = async () => {
+        try {
+            if (savedTime !== null) {
+                music.currentTime = Number(savedTime);
+            }
 
-    // Save position when navigating away
-    window.addEventListener("pagehide", () => {
-        sessionStorage.setItem("musicTime", music.currentTime);
-    });
-
-    // Continue music on the next page
-    if (wasPlaying) {
-        music.play().catch(() => {
+            if (wasPlaying) {
+                await music.play();
+            }
+        } catch (error) {
+            console.log("Music needs user interaction:", error);
             sessionStorage.setItem("musicNeedsResume", "true");
+        }
+    };
+
+    // Wait until audio metadata is ready
+    if (music.readyState >= 1) {
+        restoreMusic();
+    } else {
+        music.addEventListener("loadedmetadata", restoreMusic, {
+            once: true
         });
     }
+
+    // Save music position before leaving page
+    window.addEventListener("pagehide", () => {
+        sessionStorage.setItem("musicTime", music.currentTime);
+        sessionStorage.setItem("musicPlaying", String(!music.paused));
+    });
 
     // First play button (cover only)
     if (musicButton) {
@@ -202,17 +215,16 @@ if (music) {
                 sessionStorage.setItem("musicPlaying", "true");
                 sessionStorage.setItem("musicNeedsResume", "false");
 
-                // Hide entire music player
                 if (musicPlayer) {
                     musicPlayer.classList.add("music-hidden");
                 }
-
             } catch (error) {
-            console.error("Music playback failed:", error);
+                console.error("Music playback failed:", error);
             }
         });
     }
 }
+
 
 // DREAMY SECRET MESSAGE
 const secretTrigger = document.getElementById("secret-trigger");
